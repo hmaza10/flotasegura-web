@@ -1,0 +1,214 @@
+:host {
+  display: block;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+}
+
+.login-brand {
+  flex: 1 1 52%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 3.5rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(242, 183, 5, 0.22) 0, transparent 38%),
+    linear-gradient(155deg, #071c40 0%, var(--cds-azul) 45%, var(--cds-azul-medio) 100%);
+}
+
+.login-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 45%, transparent);
+}
+
+.login-brand::after {
+  content: '';
+  position: absolute;
+  right: -140px;
+  bottom: -140px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  border: 2px solid rgba(242, 183, 5, 0.35);
+  box-shadow: inset 0 0 0 60px rgba(242, 183, 5, 0.06);
+}
+
+.login-brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+.logo-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #fff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.logo-box-claro {
+  box-shadow: none;
+  border: 1px solid #e3e8f1;
+}
+
+.logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.logo-fallback {
+  color: var(--cds-azul);
+  font-size: 1.8rem;
+}
+
+.logo-fallback-text {
+  color: var(--cds-azul);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.brand-content {
+  max-width: 480px;
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cds-dorado);
+  background: rgba(242, 183, 5, 0.14);
+  border: 1px solid rgba(242, 183, 5, 0.4);
+  border-radius: 999px;
+}
+
+.brand-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.brand-title span {
+  color: var(--cds-dorado);
+}
+
+.brand-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 2.25rem;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  backdrop-filter: blur(4px);
+}
+
+.feature-icon {
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--cds-azul);
+  background: var(--cds-dorado);
+}
+
+.feature strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.feature span {
+  font-size: 0.88rem;
+  opacity: 0.8;
+}
+
+.brand-footer {
+  opacity: 0.6;
+}
+
+.login-form-wrap {
+  flex: 1 1 48%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(circle at 100% 0, rgba(242, 183, 5, 0.1) 0, transparent 40%),
+    var(--cds-fondo);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 2.5rem 2.25rem 2rem;
+  border-top: 4px solid var(--cds-dorado);
+  box-shadow: 0 18px 45px rgba(11, 42, 91, 0.14);
+}
+
+.login-heading {
+  font-weight: 800;
+  color: var(--cds-azul);
+  margin-bottom: 0.25rem;
+}
+
+.input-group-text {
+  background: #f1f4f9;
+  color: var(--cds-azul-medio);
+}
+
+.btn-ingresar {
+  font-weight: 600;
+  padding: 0.8rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-ingresar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(27, 79, 156, 0.3);
+}
+
+.nota-seguridad {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7691;
+}
+
+.nota-seguridad i {
+  color: var(--cds-azul-medio);
+  margin-right: 0.3rem;
+}

@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --cds-azul: #0b2a5b;
+  --cds-azul-medio: #1b4f9c;
+  --cds-dorado: #f2b705;
+  --cds-fondo: #f4f6fa;
+  --cds-texto: #1f2a44;
+
+  --bs-primary: #1b4f9c;
+  --bs-primary-rgb: 27, 79, 156;
+  --bs-body-color: #1f2a44;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--cds-fondo);
+  color: var(--cds-texto);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--cds-azul-medio);
+  --bs-btn-border-color: var(--cds-azul-medio);
+  --bs-btn-hover-bg: var(--cds-azul);
+  --bs-btn-hover-border-color: var(--cds-azul);
+  --bs-btn-active-bg: var(--cds-azul);
+  --bs-btn-active-border-color: var(--cds-azul);
+  --bs-btn-disabled-bg: var(--cds-azul-medio);
+  --bs-btn-disabled-border-color: var(--cds-azul-medio);
+}
+
+.form-control:focus {
+  border-color: var(--cds-azul-medio);
+  box-shadow: 0 0 0 0.2rem rgba(27, 79, 156, 0.2);
+}

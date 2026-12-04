@@ -1,0 +1,114 @@
+<div class="login-page">
+  <section class="login-brand d-none d-lg-flex">
+    <div>
+      <div class="logo-box">
+        @if (!logoError) {
+          <img src="logo-cruzdelsur.png" alt="Cruz del Sur" class="logo-img" (error)="logoError = true" />
+        } @else {
+          <i class="bi bi-bus-front-fill logo-fallback"></i>
+          <span class="logo-fallback-text">Cruz del Sur</span>
+        }
+      </div>
+    </div>
+
+    <div class="brand-content">
+      <span class="brand-chip"><i class="bi bi-broadcast"></i> Centro de control</span>
+      <h1 class="brand-title">Flota<span>Segura</span></h1>
+      <p class="brand-subtitle">
+        Monitoreo de flota con GPS y telemetría para viajar más seguros en cada ruta.
+      </p>
+
+      <div class="feature-list">
+        <div class="feature">
+          <div class="feature-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <strong>Ubicación en tiempo real</strong>
+            <span>Posición y velocidad de cada bus</span>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <div>
+            <strong>Alertas de riesgo</strong>
+            <span>Exceso de velocidad y frenadas bruscas</span>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="bi bi-headset"></i></div>
+          <div>
+            <strong>Atención inmediata</strong>
+            <span>Seguimiento desde el centro de control</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <small class="brand-footer">© 2026 FlotaSegura</small>
+  </section>
+
+  <section class="login-form-wrap">
+    <div class="login-card">
+      <div class="d-lg-none text-center mb-4">
+        <div class="logo-box logo-box-claro">
+          @if (!logoError) {
+            <img src="logo-cruzdelsur.png" alt="Cruz del Sur" class="logo-img" />
+          } @else {
+            <i class="bi bi-bus-front-fill logo-fallback"></i>
+            <span class="logo-fallback-text">Cruz del Sur</span>
+          }
+        </div>
+      </div>
+
+      <h2 class="login-heading">Iniciar sesión</h2>
+      <p class="text-muted mb-4">Ingresa con tu cuenta del centro de control</p>
+
+      @if (mensajeError) {
+        <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
+          <i class="bi bi-exclamation-circle-fill me-2"></i>
+          <span>{{ mensajeError }}</span>
+        </div>
+      }
+
+      <form (ngSubmit)="iniciarSesion()" novalidate>
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">Correo electrónico</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input id="email" name="email" type="email" class="form-control"
+                   placeholder="usuario@flotasegura.com" autocomplete="username"
+                   [(ngModel)]="email" />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label fw-semibold">Contraseña</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input id="password" name="password" class="form-control"
+                   [type]="verPassword ? 'text' : 'password'"
+                   placeholder="Tu contraseña" autocomplete="current-password"
+                   [(ngModel)]="password" />
+            <button class="btn btn-outline-secondary" type="button"
+                    (click)="verPassword = !verPassword"
+                    [attr.aria-label]="verPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+              <i class="bi" [class.bi-eye]="!verPassword" [class.bi-eye-slash]="verPassword"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 btn-ingresar" [disabled]="cargando">
+          @if (cargando) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Ingresando...
+          } @else {
+            Ingresar
+          }
+        </button>
+      </form>
+
+      <p class="nota-seguridad">
+        <i class="bi bi-shield-lock-fill"></i> Acceso exclusivo para personal autorizado
+      </p>
+    </div>
+  </section>
+</div>
