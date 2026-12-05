@@ -47,7 +47,8 @@ export class LayoutComponent {
 
   private readonly menu: ItemMenu[] = [
     { titulo: 'Dashboard', icono: 'bi-speedometer2', ruta: '/dashboard', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] },
-    { titulo: 'Alertas', icono: 'bi-bell-fill', ruta: '/alertas', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] }
+    { titulo: 'Alertas', icono: 'bi-bell-fill', ruta: '/alertas', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] },
+    { titulo: 'Flota', icono: 'bi-geo-alt-fill', ruta: '/flota', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] }
   ];
 
   itemsVisibles = this.menu.filter((item) => this.sesionService.tieneRol(...item.roles));

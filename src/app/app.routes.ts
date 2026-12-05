@@ -4,6 +4,7 @@ import { LayoutComponent } from './components/layout/layout.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { sesionGuard } from './services/sesion.guard';
 import { AlertasComponent } from './components/alertas/alertas.component';
+import { FlotaComponent } from './components/flota/flota.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -14,7 +15,8 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
-      { path: 'alertas', component: AlertasComponent }
+      { path: 'alertas', component: AlertasComponent },
+      { path: 'flota', component: FlotaComponent }
     ]
   },
   { path: '**', redirectTo: 'dashboard' }
