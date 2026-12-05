@@ -161,3 +161,15 @@
   font-size: 2.5rem;
   color: #2e9e5b;
 }
+
+.ver-todas {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--cds-azul-medio);
+  text-decoration: none;
+}
+
+.ver-todas:hover {
+  color: var(--cds-azul);
+  text-decoration: underline;
+}

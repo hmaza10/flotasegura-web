@@ -6,11 +6,12 @@ import { Alerta, ResumenAlertas } from '../../../models/alerta';
 import { AlertaService } from '../../../services/alerta.service';
 import { BusService } from '../../../services/bus.service';
 import { obtenerMensajeError } from '../../../services/api-error';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard-operador',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   templateUrl: './dashboard-operador.component.html',
   styleUrl: './dashboard-operador.component.css'
 })

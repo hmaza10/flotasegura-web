@@ -27,12 +27,17 @@ export class LayoutComponent {
   confirmarSalida = signal(false);
   logoError = signal(false);
 
-  fecha = new Date().toLocaleDateString('es-PE', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
+  fecha = this.formatearFecha();
+
+  private formatearFecha(): string {
+    const texto = new Date().toLocaleDateString('es-PE', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+  }
 
   private readonly etiquetasRol: Record<Rol, string> = {
     ADMINISTRADOR: 'Administrador',
@@ -41,7 +46,8 @@ export class LayoutComponent {
   };
 
   private readonly menu: ItemMenu[] = [
-    { titulo: 'Dashboard', icono: 'bi-speedometer2', ruta: '/dashboard', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] }
+    { titulo: 'Dashboard', icono: 'bi-speedometer2', ruta: '/dashboard', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] },
+    { titulo: 'Alertas', icono: 'bi-bell-fill', ruta: '/alertas', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] }
   ];
 
   itemsVisibles = this.menu.filter((item) => this.sesionService.tieneRol(...item.roles));

@@ -62,7 +62,7 @@
 <div class="tabla-card">
   <div class="tabla-cabecera">
     <h2 class="tabla-titulo"><i class="bi bi-exclamation-triangle-fill"></i> Alertas pendientes recientes</h2>
-    <span class="contador">{{ resumen().pendientes }} en total</span>
+    <a routerLink="/alertas" class="ver-todas">Ver todas <i class="bi bi-arrow-right"></i></a>
   </div>
 
   @if (cargando()) {
