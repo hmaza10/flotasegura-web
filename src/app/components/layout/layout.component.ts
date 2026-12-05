@@ -1,0 +1,63 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Rol } from '../../models/login';
+import { SesionService } from '../../services/sesion.service';
+import { ConfirmacionComponent } from '../confirmacion/confirmacion.component';
+
+interface ItemMenu {
+  titulo: string;
+  icono: string;
+  ruta: string;
+  roles: Rol[];
+}
+
+@Component({
+  selector: 'app-layout',
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ConfirmacionComponent],
+  templateUrl: './layout.component.html',
+  styleUrl: './layout.component.css'
+})
+export class LayoutComponent {
+  private sesionService = inject(SesionService);
+  private router = inject(Router);
+
+  usuario = this.sesionService.usuario();
+  menuAbierto = signal(false);
+  confirmarSalida = signal(false);
+  logoError = signal(false);
+
+  fecha = new Date().toLocaleDateString('es-PE', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  private readonly etiquetasRol: Record<Rol, string> = {
+    ADMINISTRADOR: 'Administrador',
+    OPERADOR: 'Operador',
+    SUPERVISOR: 'Supervisor'
+  };
+
+  private readonly menu: ItemMenu[] = [
+    { titulo: 'Dashboard', icono: 'bi-speedometer2', ruta: '/dashboard', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] }
+  ];
+
+  itemsVisibles = this.menu.filter((item) => this.sesionService.tieneRol(...item.roles));
+
+  get rolEtiqueta(): string {
+    return this.usuario ? this.etiquetasRol[this.usuario.rol] : '';
+  }
+
+  get iniciales(): string {
+    if (!this.usuario) return '';
+    return (this.usuario.nombres.charAt(0) + this.usuario.apellidos.charAt(0)).toUpperCase();
+  }
+
+  cerrarSesion() {
+    this.confirmarSalida.set(false);
+    this.sesionService.cerrar();
+    this.router.navigate(['/login']);
+  }
+}

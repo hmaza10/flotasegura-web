@@ -1,0 +1,65 @@
+<div class="app-shell">
+  <aside class="sidebar" [class.abierto]="menuAbierto()">
+    <div class="sidebar-logo">
+      <div class="logo-box">
+        @if (!logoError()) {
+          <img src="logo-cruzdelsur.png" alt="Cruz del Sur" class="logo-img" (error)="logoError.set(true)" />
+        } @else {
+          <i class="bi bi-bus-front-fill logo-fallback"></i>
+          <span class="logo-fallback-text">Cruz del Sur</span>
+        }
+      </div>
+      <span class="sidebar-producto">Flota<span>Segura</span></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="nav-seccion">Menú</span>
+      @for (item of itemsVisibles; track item.ruta) {
+        <a class="nav-item" [routerLink]="item.ruta" routerLinkActive="activo" (click)="menuAbierto.set(false)">
+          <i [class]="'bi ' + item.icono"></i>
+          <span>{{ item.titulo }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-pie">
+      <div class="usuario-card">
+        <div class="avatar">{{ iniciales }}</div>
+        <div class="usuario-datos">
+          <strong>{{ usuario?.nombres }} {{ usuario?.apellidos }}</strong>
+          <span>{{ rolEtiqueta }}</span>
+        </div>
+      </div>
+      <button type="button" class="btn-salir" (click)="confirmarSalida.set(true)">
+        <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  @if (menuAbierto()) {
+    <div class="sidebar-fondo" (click)="menuAbierto.set(false)"></div>
+  }
+
+  <div class="contenido">
+    <header class="topbar">
+      <button type="button" class="btn-menu" aria-label="Abrir menú" (click)="menuAbierto.set(!menuAbierto())">
+        <i class="bi bi-list"></i>
+      </button>
+      <span class="topbar-fecha"><i class="bi bi-calendar3"></i> {{ fecha }}</span>
+      <div class="topbar-usuario">
+        <div class="topbar-textos">
+          <strong>{{ usuario?.nombres }} {{ usuario?.apellidos }}</strong>
+          <span class="rol-chip">{{ rolEtiqueta }}</span>
+        </div>
+        <div class="avatar avatar-sm">{{ iniciales }}</div>
+      </div>
+    </header>
+
+    <main class="pagina">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<app-confirmacion [visible]="confirmarSalida()" titulo="Cerrar sesión" mensaje="¿Seguro que deseas cerrar tu sesión?"
+icono="bi-box-arrow-right" textoConfirmar="Sí, cerrar sesión" (confirmar)="cerrarSesion()" (cancelar)="confirmarSalida.set(false)" />
