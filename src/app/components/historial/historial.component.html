@@ -1,0 +1,125 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="pagina-titulo">Historial de atenciones</h1>
+    <p class="text-muted mb-0">Registro de las alertas resueltas por el centro de control</p>
+  </div>
+  <div class="actualizado">
+    <span class="punto-vivo"></span>
+    @if (actualizado()) {
+      Actualizado {{ actualizado() | date: 'HH:mm:ss' }}
+    } @else {
+      Conectando...
+    }
+  </div>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
+    <i class="bi bi-exclamation-circle-fill me-2"></i>
+    <span>{{ error() }}</span>
+  </div>
+}
+
+<div class="filtros">
+  @for (f of filtros; track f.texto) {
+    <button type="button" class="filtro" [class.activo]="filtro() === f.valor" (click)="cambiarFiltro(f.valor)">
+      {{ f.texto }}
+    </button>
+  }
+</div>
+
+<div class="tabla-card">
+  <div class="tabla-cabecera">
+    <h2 class="tabla-titulo"><i class="bi bi-clock-history"></i> Atenciones registradas</h2>
+    <span class="contador">{{ datos()?.totalElements ?? 0 }} en total</span>
+  </div>
+
+  @if (cargando()) {
+    <div class="estado-vacio">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-3 mb-0">Cargando historial...</p>
+    </div>
+  } @else if (!datos() || datos()!.content.length === 0) {
+    <div class="estado-vacio">
+      <i class="bi bi-inbox"></i>
+      <p class="mb-0">Todavía no hay atenciones registradas con este filtro.</p>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Atendida</th>
+            <th>Bus</th>
+            <th>Alerta</th>
+            <th>Operador</th>
+            <th>Resultado</th>
+            <th>Conductor</th>
+            <th>Comentario</th>
+            <th>Escalamiento</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of datos()!.content; track a.idAtencion) {
+            <tr>
+              <td>{{ a.fechaAtencion | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td><span class="placa">{{ a.alerta.bus.placa }}</span></td>
+              <td>
+                <span class="tipo-badge" [class.tipo-velocidad]="a.alerta.tipo === 'EXCESO_VELOCIDAD'"
+                      [class.tipo-frenada]="a.alerta.tipo === 'FRENADA_BRUSCA'">
+                  {{ etiquetaTipo(a) }}
+                </span>
+                <div class="texto-menor">{{ detalle(a) }}</div>
+              </td>
+              <td>{{ nombre(a.operador) }}</td>
+              <td>
+                <span class="resultado" [class.real]="a.resultado === 'ALERTA_REAL'"
+                      [class.falsa]="a.resultado === 'FALSA_ALARMA'">
+                  {{ a.resultado === 'ALERTA_REAL' ? 'Alerta real' : 'Falsa alarma' }}
+                </span>
+              </td>
+              <td>
+                @if (a.conductorContactado) {
+                  <span class="contactado si"><i class="bi bi-telephone-fill"></i> Contactado</span>
+                } @else {
+                  <span class="contactado no"><i class="bi bi-telephone-x"></i> Sin contacto</span>
+                }
+              </td>
+              <td><div class="comentario" [title]="a.comentario">{{ a.comentario }}</div></td>
+              <td>
+                @if (a.supervisorEscalado) {
+                  <span class="escalada"><i class="bi bi-arrow-up-circle-fill"></i> {{ nombre(a.supervisorEscalado) }}</span>
+                  @if (a.fechaEscalamiento) {
+                    <div class="texto-menor">{{ a.fechaEscalamiento | date: 'dd/MM/yyyy HH:mm' }}</div>
+                  }
+                } @else {
+                  <span class="text-muted">—</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tabla-pie">
+      <span class="texto-menor">Mostrando {{ desde }}–{{ hasta }} de {{ datos()!.totalElements }}</span>
+      @if (datos()!.totalPages > 1) {
+        <nav class="paginacion" aria-label="Paginación">
+          <button type="button" class="pag" [disabled]="pagina() === 0" (click)="irAPagina(pagina() - 1)">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          @for (n of paginas(); track n) {
+            <button type="button" class="pag" [class.activa]="n === pagina()" (click)="irAPagina(n)">
+              {{ n + 1 }}
+            </button>
+          }
+          <button type="button" class="pag" [disabled]="pagina() >= datos()!.totalPages - 1"
+                  (click)="irAPagina(pagina() + 1)">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </nav>
+      }
+    </div>
+  }
+</div>

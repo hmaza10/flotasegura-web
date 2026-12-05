@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { AtencionRequest } from '../models/atencion';
+import { Atencion, AtencionRequest, ResultadoAtencion } from '../models/atencion';
+import { Page } from '../models/page';
 
 @Injectable({ providedIn: 'root' })
 export class AtencionService {
@@ -11,5 +12,13 @@ export class AtencionService {
 
   registrar(datos: AtencionRequest): Observable<unknown> {
     return this.http.post<unknown>(this.api, datos);
+  }
+
+  listar(page = 0, size = 8, resultado?: ResultadoAtencion): Observable<Page<Atencion>> {
+    let params = new HttpParams().set('page', page).set('size', size);
+    if (resultado) {
+      params = params.set('resultado', resultado);
+    }
+    return this.http.get<Page<Atencion>>(this.api, { params });
   }
 }
