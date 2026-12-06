@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Alerta, EstadoAlerta, ResumenAlertas } from '../models/alerta';
+import { Alerta, ConfigAlertas, EstadoAlerta, ResumenAlertas } from '../models/alerta';
 import { Page } from '../models/page';
 
 @Injectable({ providedIn: 'root' })
@@ -23,5 +23,13 @@ export class AlertaService {
       params = params.set('idBus', idBus);
     }
     return this.http.get<Page<Alerta>>(this.api, { params });
+  }
+
+  escalar(idAlerta: number, idSupervisor: number): Observable<unknown> {
+    return this.http.patch<unknown>(`${this.api}/${idAlerta}/escalar`, { idSupervisor });
+  }
+
+  configuracion(): Observable<ConfigAlertas> {
+    return this.http.get<ConfigAlertas>(`${this.api}/config`);
   }
 }

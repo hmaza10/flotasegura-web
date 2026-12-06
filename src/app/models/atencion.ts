@@ -24,6 +24,7 @@ export interface Atencion {
   comentario: string;
   conductorContactado: boolean;
   fechaAtencion: string;
+  fechaRespuesta?: string | null;
   supervisorEscalado?: UsuarioResumen | null;
   fechaEscalamiento?: string | null;
 }

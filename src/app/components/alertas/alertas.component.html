@@ -94,6 +94,7 @@
               <td>{{ detalle(alerta) }}</td>
               <td>
                 <span class="estado-badge" [class.estado-pendiente]="alerta.estado === 'PENDIENTE'"
+                      [class.estado-espera]="alerta.estado === 'EN_ESPERA'"
                       [class.estado-atendida]="alerta.estado === 'ATENDIDA'"
                       [class.estado-escalada]="alerta.estado === 'ESCALADA'">
                   {{ etiquetaEstado(alerta.estado) }}
@@ -105,6 +106,10 @@
                     <button type="button" class="btn btn-primary btn-sm px-3" (click)="abrirAtencion(alerta)">
                       <i class="bi bi-headset me-1"></i> Atender
                     </button>
+                  } @else if (alerta.estado === 'EN_ESPERA') {
+                    <a routerLink="/historial" class="btn btn-outline-primary btn-sm px-3">
+                      <i class="bi bi-hourglass-split me-1"></i> Seguimiento
+                    </a>
                   } @else {
                     <span class="text-muted">—</span>
                   }

@@ -65,7 +65,7 @@ import { obtenerMensajeError } from '../../../services/api-error';
                   (click)="resultado.set('ALERTA_REAL')">
             <i class="bi bi-exclamation-octagon-fill"></i>
             <strong>Alerta real</strong>
-            <span>El riesgo se confirmó</span>
+            <span>Contactar al conductor</span>
           </button>
           <button type="button" class="opcion" [class.activa]="resultado() === 'FALSA_ALARMA'"
                   (click)="resultado.set('FALSA_ALARMA')">
@@ -75,11 +75,12 @@ import { obtenerMensajeError } from '../../../services/api-error';
           </button>
         </div>
 
-        <div class="form-check form-switch mb-3">
-          <input class="form-check-input" type="checkbox" role="switch" id="contactado"
-                 name="contactado" [(ngModel)]="conductorContactado" />
-          <label class="form-check-label" for="contactado">Ya me comuniqué con el conductor</label>
-        </div>
+        @if (resultado() === 'ALERTA_REAL') {
+          <div class="aviso-real">
+            <i class="bi bi-stopwatch"></i>
+            Se iniciará la espera de la respuesta del conductor. Si no responde a tiempo, podrás escalar la alerta al supervisor.
+          </div>
+        }
 
         <div class="mb-1">
           <label for="comentario" class="form-label fw-semibold">Comentario</label>
@@ -213,6 +214,17 @@ import { obtenerMensajeError } from '../../../services/api-error';
       font-size: 0.78rem;
       color: #8a96ad;
     }
+    .aviso-real {
+      padding: 0.6rem 0.85rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: #8a6700;
+      background: rgba(242, 183, 5, 0.16);
+      border-radius: 10px;
+    }
+    .aviso-real i {
+      margin-right: 0.35rem;
+    }
   `]
 })
 export class AtenderAlertaComponent {
@@ -260,7 +272,7 @@ export class AtenderAlertaComponent {
         idAlerta: this.alerta.idAlerta,
         resultado,
         comentario: this.comentario.trim(),
-        conductorContactado: this.conductorContactado
+        conductorContactado: false,
       })
       .subscribe({
         next: () => {

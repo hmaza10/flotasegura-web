@@ -87,3 +87,8 @@
 .pag:disabled {
   opacity: 0.45;
 }
+
+.estado-espera {
+  color: #0b7bb5;
+  background: rgba(14, 165, 233, 0.15);
+}

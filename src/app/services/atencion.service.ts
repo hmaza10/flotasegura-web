@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Atencion, AtencionRequest, ResultadoAtencion } from '../models/atencion';
+import { Atencion, AtencionRequest, ResultadoAtencion, UsuarioResumen } from '../models/atencion';
 import { Page } from '../models/page';
 
 @Injectable({ providedIn: 'root' })
@@ -20,5 +20,13 @@ export class AtencionService {
       params = params.set('resultado', resultado);
     }
     return this.http.get<Page<Atencion>>(this.api, { params });
+  }
+
+  listarSupervisores(): Observable<UsuarioResumen[]> {
+    return this.http.get<UsuarioResumen[]>(`${this.api}/supervisores`);
+  }
+
+  confirmarRespuesta(idAlerta: number): Observable<unknown> {
+    return this.http.patch<unknown>(`${this.api}/${idAlerta}/respuesta`, {});
   }
 }

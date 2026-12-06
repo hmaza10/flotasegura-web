@@ -19,7 +19,7 @@ export class DashboardOperadorComponent {
   private alertaService = inject(AlertaService);
   private busService = inject(BusService);
 
-  resumen = signal<ResumenAlertas>({ pendientes: 0, atendidas: 0, escaladas: 0 });
+  resumen = signal<ResumenAlertas>({ pendientes: 0, enEspera: 0, atendidas: 0, escaladas: 0 });
   busesActivos = signal(0);
   alertas = signal<Alerta[]>([]);
   cargando = signal(true);

@@ -1,7 +1,7 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
   <div>
     <h1 class="pagina-titulo">Historial de atenciones</h1>
-    <p class="text-muted mb-0">Registro de las alertas resueltas por el centro de control</p>
+    <p class="text-muted mb-0">Seguimiento de las alertas atendidas por el centro de control</p>
   </div>
   <div class="actualizado">
     <span class="punto-vivo"></span>
@@ -17,6 +17,13 @@
   <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
     <i class="bi bi-exclamation-circle-fill me-2"></i>
     <span>{{ error() }}</span>
+  </div>
+}
+
+@if (exito()) {
+  <div class="alert alert-success d-flex align-items-center py-2" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <span>{{ exito() }}</span>
   </div>
 }
 
@@ -54,14 +61,13 @@
             <th>Alerta</th>
             <th>Operador</th>
             <th>Resultado</th>
-            <th>Conductor</th>
             <th>Comentario</th>
-            <th>Escalamiento</th>
+            <th>Seguimiento</th>
           </tr>
         </thead>
         <tbody>
           @for (a of datos()!.content; track a.idAtencion) {
-            <tr>
+            <tr [class.fila-espera]="a.alerta.estado === 'EN_ESPERA'">
               <td>{{ a.fechaAtencion | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
               <td><span class="placa">{{ a.alerta.bus.placa }}</span></td>
               <td>
@@ -78,19 +84,36 @@
                   {{ a.resultado === 'ALERTA_REAL' ? 'Alerta real' : 'Falsa alarma' }}
                 </span>
               </td>
-              <td>
-                @if (a.conductorContactado) {
-                  <span class="contactado si"><i class="bi bi-telephone-fill"></i> Contactado</span>
-                } @else {
-                  <span class="contactado no"><i class="bi bi-telephone-x"></i> Sin contacto</span>
-                }
-              </td>
               <td><div class="comentario" [title]="a.comentario">{{ a.comentario }}</div></td>
               <td>
-                @if (a.supervisorEscalado) {
+                @if (a.alerta.estado === 'EN_ESPERA') {
+                  <span class="en-espera"><i class="bi bi-hourglass-split"></i> Esperando al conductor</span>
+                  @if (puedeGestionar) {
+                    <div class="acciones">
+                      <button type="button" class="btn btn-outline-success btn-sm"
+                              (click)="pedirConfirmacionRespuesta(a)">
+                        <i class="bi bi-telephone-inbound-fill me-1"></i> Respondió
+                      </button>
+                      <button type="button" class="btn btn-danger btn-sm" [disabled]="!puedeEscalarYa(a)"
+                              (click)="abrirEscalamiento(a)">
+                        <i class="bi bi-arrow-up-circle me-1"></i>
+                        @if (puedeEscalarYa(a)) {
+                          Escalar
+                        } @else {
+                          Escalar en {{ tiempoRestante(a) }}
+                        }
+                      </button>
+                    </div>
+                  }
+                } @else if (a.alerta.estado === 'ESCALADA' && a.supervisorEscalado) {
                   <span class="escalada"><i class="bi bi-arrow-up-circle-fill"></i> {{ nombre(a.supervisorEscalado) }}</span>
                   @if (a.fechaEscalamiento) {
-                    <div class="texto-menor">{{ a.fechaEscalamiento | date: 'dd/MM/yyyy HH:mm' }}</div>
+                    <div class="texto-menor">Escalada el {{ a.fechaEscalamiento | date: 'dd/MM/yyyy HH:mm' }}</div>
+                  }
+                } @else if (a.conductorContactado) {
+                  <span class="respondio"><i class="bi bi-telephone-fill"></i> Conductor respondió</span>
+                  @if (a.fechaRespuesta) {
+                    <div class="texto-menor">{{ a.fechaRespuesta | date: 'dd/MM/yyyy HH:mm' }}</div>
                   }
                 } @else {
                   <span class="text-muted">—</span>
@@ -123,3 +146,16 @@
     </div>
   }
 </div>
+
+@if (atencionAEscalar(); as atencion) {
+  <app-escalar-alerta [atencion]="atencion" (cerrar)="cerrarEscalamiento()" (escalada)="alEscalar()" />
+}
+
+<app-confirmacion
+  [visible]="atencionRespuesta() !== null"
+  titulo="Respuesta del conductor"
+  [mensaje]="mensajeRespuesta()"
+  icono="bi-telephone-inbound-fill"
+  textoConfirmar="Sí, respondió"
+  (confirmar)="confirmarRespuesta()"
+  (cancelar)="cancelarRespuesta()" />

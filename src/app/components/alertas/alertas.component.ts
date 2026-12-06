@@ -8,11 +8,13 @@ import { AlertaService } from '../../services/alerta.service';
 import { SesionService } from '../../services/sesion.service';
 import { obtenerMensajeError } from '../../services/api-error';
 import { AtenderAlertaComponent } from './atender-alerta/atender-alerta.component';
+import { RouterLink } from '@angular/router';
+
 
 @Component({
   selector: 'app-alertas',
   standalone: true,
-  imports: [DatePipe, AtenderAlertaComponent],
+  imports: [DatePipe, AtenderAlertaComponent, RouterLink],
   templateUrl: './alertas.component.html',
   styleUrl: './alertas.component.css'
 })
@@ -25,6 +27,7 @@ export class AlertasComponent {
 
   readonly filtros: { valor: EstadoAlerta | ''; texto: string }[] = [
     { valor: 'PENDIENTE', texto: 'Pendientes' },
+    { valor: 'EN_ESPERA', texto: 'En espera' },
     { valor: 'ATENDIDA', texto: 'Atendidas' },
     { valor: 'ESCALADA', texto: 'Escaladas' },
     { valor: '', texto: 'Todas' }
@@ -117,6 +120,7 @@ export class AlertasComponent {
   etiquetaEstado(estado: EstadoAlerta): string {
     const etiquetas: Record<EstadoAlerta, string> = {
       PENDIENTE: 'Pendiente',
+      EN_ESPERA: 'En espera',
       ATENDIDA: 'Atendida',
       ESCALADA: 'Escalada'
     };
