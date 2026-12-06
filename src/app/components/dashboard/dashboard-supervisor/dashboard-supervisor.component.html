@@ -1,0 +1,131 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="pagina-titulo">Panel del supervisor</h1>
+    <p class="text-muted mb-0">Casos que el centro de control escaló a tu cargo</p>
+  </div>
+  <div class="actualizado">
+    <span class="punto-vivo"></span>
+    @if (actualizado()) {
+      Actualizado {{ actualizado() | date: 'HH:mm:ss' }}
+    } @else {
+      Conectando...
+    }
+  </div>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
+    <i class="bi bi-exclamation-circle-fill me-2"></i>
+    <span>{{ error() }}</span>
+  </div>
+}
+
+@if (misCasos().porResolver > 0) {
+  <div class="aviso-casos">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span>
+      Tienes <strong>{{ misCasos().porResolver }}</strong>
+      {{ misCasos().porResolver === 1 ? 'caso escalado' : 'casos escalados' }} por resolver.
+    </span>
+  </div>
+}
+
+<div class="row g-3 mb-4">
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="stat-card stat-escalada">
+      <div class="stat-icono"><i class="bi bi-arrow-up-circle-fill"></i></div>
+      <div>
+        <div class="stat-valor">{{ misCasos().porResolver }}</div>
+        <div class="stat-etiqueta">Casos por resolver</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="stat-card stat-hoy">
+      <div class="stat-icono"><i class="bi bi-calendar-check-fill"></i></div>
+      <div>
+        <div class="stat-valor">{{ misCasos().hoy }}</div>
+        <div class="stat-etiqueta">Escalados hoy</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="stat-card stat-abiertas">
+      <div class="stat-icono"><i class="bi bi-bell-fill"></i></div>
+      <div>
+        <div class="stat-valor">{{ alertasAbiertas() }}</div>
+        <div class="stat-etiqueta">Alertas abiertas en el centro</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="stat-card stat-buses">
+      <div class="stat-icono"><i class="bi bi-bus-front-fill"></i></div>
+      <div>
+        <div class="stat-valor">{{ busesActivos() }}</div>
+        <div class="stat-etiqueta">Buses activos</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tabla-card">
+  <div class="tabla-cabecera">
+    <h2 class="tabla-titulo"><i class="bi bi-arrow-up-circle-fill"></i> Casos escalados a ti</h2>
+    <span class="contador">{{ misCasos().porResolver }} por resolver</span>
+  </div>
+
+  @if (cargando()) {
+    <div class="estado-vacio">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-3 mb-0">Cargando información...</p>
+    </div>
+  } @else if (casos().length === 0) {
+    <div class="estado-vacio">
+      <i class="bi bi-shield-check"></i>
+      <p class="mb-0">No tienes casos escalados. Todo está bajo control.</p>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Escalada</th>
+            <th>Bus</th>
+            <th>Conductor</th>
+            <th>Alerta</th>
+            <th>Operador</th>
+            <th>Comentario del operador</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of casos(); track c.idAtencion) {
+            <tr>
+              <td>{{ c.fechaEscalamiento | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td><span class="placa">{{ c.alerta.bus.placa }}</span></td>
+              <td>
+                {{ conductor(c) }}
+                @if (c.alerta.conductor?.telefono) {
+                  <div class="texto-menor"><i class="bi bi-telephone-fill"></i> {{ c.alerta.conductor?.telefono }}</div>
+                }
+              </td>
+              <td>
+                <span class="tipo-badge" [class.tipo-velocidad]="c.alerta.tipo === 'EXCESO_VELOCIDAD'"
+                      [class.tipo-frenada]="c.alerta.tipo === 'FRENADA_BRUSCA'">
+                  {{ etiquetaTipo(c) }}
+                </span>
+                <div class="texto-menor">{{ detalle(c) }}</div>
+              </td>
+              <td>{{ operador(c) }}</td>
+              <td><div class="comentario" [title]="c.comentario">{{ c.comentario }}</div></td>
+              <td>
+                <span class="estado-caso por-resolver">Por resolver</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

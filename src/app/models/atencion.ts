@@ -28,3 +28,8 @@ export interface Atencion {
   supervisorEscalado?: UsuarioResumen | null;
   fechaEscalamiento?: string | null;
 }
+
+export interface ResumenEscaladas {
+  porResolver: number;
+  hoy: number;
+}
