@@ -1,7 +1,7 @@
 import { Bus, ConductorResumen } from './bus';
 
 export type TipoAlerta = 'EXCESO_VELOCIDAD' | 'FRENADA_BRUSCA';
-export type EstadoAlerta = 'PENDIENTE' | 'EN_ESPERA' | 'ATENDIDA' | 'ESCALADA';
+export type EstadoAlerta = 'PENDIENTE' | 'EN_ESPERA' | 'ATENDIDA' | 'ESCALADA' | 'RESUELTA';
 
 export interface Alerta {
   idAlerta: number;

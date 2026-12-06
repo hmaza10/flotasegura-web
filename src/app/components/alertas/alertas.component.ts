@@ -30,6 +30,7 @@ export class AlertasComponent {
     { valor: 'EN_ESPERA', texto: 'En espera' },
     { valor: 'ATENDIDA', texto: 'Atendidas' },
     { valor: 'ESCALADA', texto: 'Escaladas' },
+    { valor: 'RESUELTA', texto: 'Resueltas' },
     { valor: '', texto: 'Todas' }
   ];
 
@@ -122,7 +123,8 @@ export class AlertasComponent {
       PENDIENTE: 'Pendiente',
       EN_ESPERA: 'En espera',
       ATENDIDA: 'Atendida',
-      ESCALADA: 'Escalada'
+      ESCALADA: 'Escalada',
+      RESUELTA: 'Resuelta'
     };
     return etiquetas[estado];
   }

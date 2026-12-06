@@ -1,0 +1,142 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="pagina-titulo">Casos escalados</h1>
+    <p class="text-muted mb-0">Alertas que el centro de control pasó a tu cargo</p>
+  </div>
+  <div class="actualizado">
+    <span class="punto-vivo"></span>
+    @if (actualizado()) {
+      Actualizado {{ actualizado() | date: 'HH:mm:ss' }}
+    } @else {
+      Conectando...
+    }
+  </div>
+</div>
+
+@if (exito()) {
+  <div class="alert alert-success d-flex align-items-center py-2" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <span>{{ exito() }}</span>
+  </div>
+}
+
+@if (error()) {
+  <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
+    <i class="bi bi-exclamation-circle-fill me-2"></i>
+    <span>{{ error() }}</span>
+  </div>
+}
+
+<div class="filtros">
+  @for (f of filtros; track f.texto) {
+    <button type="button" class="filtro" [class.activo]="filtro() === f.valor" (click)="cambiarFiltro(f.valor)">
+      {{ f.texto }}
+    </button>
+  }
+</div>
+
+<div class="tabla-card">
+  <div class="tabla-cabecera">
+    <h2 class="tabla-titulo"><i class="bi bi-arrow-up-circle-fill"></i> Listado de casos</h2>
+    <span class="contador">{{ datos()?.totalElements ?? 0 }} en total</span>
+  </div>
+
+  @if (cargando()) {
+    <div class="estado-vacio">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-3 mb-0">Cargando casos...</p>
+    </div>
+  } @else if (!datos() || datos()!.content.length === 0) {
+    <div class="estado-vacio">
+      <i class="bi bi-shield-check"></i>
+      <p class="mb-0">No hay casos con este filtro.</p>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Escalada</th>
+            <th>Bus</th>
+            <th>Conductor</th>
+            <th>Alerta</th>
+            <th>Operador</th>
+            <th>Comentario del operador</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of datos()!.content; track c.idAtencion) {
+            <tr>
+              <td>{{ c.fechaEscalamiento | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td>
+                <span class="placa">{{ c.alerta.bus.placa }}</span>
+                <div class="texto-menor">{{ c.alerta.bus.marca }} {{ c.alerta.bus.modelo }}</div>
+              </td>
+              <td>
+                {{ conductor(c) }}
+                @if (c.alerta.conductor?.telefono) {
+                  <div>
+                    <a class="telefono" [href]="'tel:' + c.alerta.conductor?.telefono">
+                      <i class="bi bi-telephone-fill"></i> {{ c.alerta.conductor?.telefono }}
+                    </a>
+                  </div>
+                }
+              </td>
+              <td>
+                <span class="tipo-badge" [class.tipo-velocidad]="c.alerta.tipo === 'EXCESO_VELOCIDAD'"
+                      [class.tipo-frenada]="c.alerta.tipo === 'FRENADA_BRUSCA'">
+                  {{ etiquetaTipo(c) }}
+                </span>
+                <div class="texto-menor">{{ detalle(c) }}</div>
+              </td>
+              <td>{{ operador(c) }}</td>
+              <td><div class="comentario" [title]="c.comentario">{{ c.comentario }}</div></td>
+              <td>
+                @if (c.alerta.estado === 'RESUELTA') {
+                  <span class="estado-caso resuelto"><i class="bi bi-check-circle-fill"></i> Resuelto</span>
+                  @if (c.fechaResolucion) {
+                    <div class="texto-menor">{{ c.fechaResolucion | date: 'dd/MM/yyyy HH:mm' }}</div>
+                  }
+                  @if (c.comentarioSupervisor) {
+                    <div class="comentario comentario-supervisor" [title]="c.comentarioSupervisor">
+                      {{ c.comentarioSupervisor }}
+                    </div>
+                  }
+                } @else {
+                  <button type="button" class="btn btn-primary btn-sm px-3" (click)="abrirResolucion(c)">
+                    <i class="bi bi-check2-circle me-1"></i> Resolver
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tabla-pie">
+      <span class="texto-menor">Mostrando {{ desde }}–{{ hasta }} de {{ datos()!.totalElements }}</span>
+      @if (datos()!.totalPages > 1) {
+        <nav class="paginacion" aria-label="Paginación">
+          <button type="button" class="pag" [disabled]="pagina() === 0" (click)="irAPagina(pagina() - 1)">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          @for (n of paginas(); track n) {
+            <button type="button" class="pag" [class.activa]="n === pagina()" (click)="irAPagina(n)">
+              {{ n + 1 }}
+            </button>
+          }
+          <button type="button" class="pag" [disabled]="pagina() >= datos()!.totalPages - 1"
+                  (click)="irAPagina(pagina() + 1)">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </nav>
+      }
+    </div>
+  }
+</div>
+
+@if (casoSeleccionado(); as caso) {
+  <app-resolver-caso [caso]="caso" (cerrar)="cerrarResolucion()" (resuelto)="alResolver()" />
+}

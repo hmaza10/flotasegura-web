@@ -27,6 +27,8 @@ export interface Atencion {
   fechaRespuesta?: string | null;
   supervisorEscalado?: UsuarioResumen | null;
   fechaEscalamiento?: string | null;
+  comentarioSupervisor?: string | null;
+  fechaResolucion?: string | null;
 }
 
 export interface ResumenEscaladas {

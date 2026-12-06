@@ -120,7 +120,11 @@
               <td>{{ operador(c) }}</td>
               <td><div class="comentario" [title]="c.comentario">{{ c.comentario }}</div></td>
               <td>
-                <span class="estado-caso por-resolver">Por resolver</span>
+                @if (c.alerta.estado === 'RESUELTA') {
+                  <span class="estado-caso resuelto">Resuelto</span>
+                } @else {
+                  <span class="estado-caso por-resolver">Por resolver</span>
+                }
               </td>
             </tr>
           }

@@ -105,10 +105,13 @@
                       </button>
                     </div>
                   }
-                } @else if (a.alerta.estado === 'ESCALADA' && a.supervisorEscalado) {
+                } @else if ((a.alerta.estado === 'ESCALADA' || a.alerta.estado === 'RESUELTA') && a.supervisorEscalado) {
                   <span class="escalada"><i class="bi bi-arrow-up-circle-fill"></i> {{ nombre(a.supervisorEscalado) }}</span>
                   @if (a.fechaEscalamiento) {
                     <div class="texto-menor">Escalada el {{ a.fechaEscalamiento | date: 'dd/MM/yyyy HH:mm' }}</div>
+                  }
+                  @if (a.alerta.estado === 'RESUELTA') {
+                    <div class="resuelta-linea"><i class="bi bi-check-circle-fill"></i> Resuelta por el supervisor</div>
                   }
                 } @else if (a.conductorContactado) {
                   <span class="respondio"><i class="bi bi-telephone-fill"></i> Conductor respondió</span>

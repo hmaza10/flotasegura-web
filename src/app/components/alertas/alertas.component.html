@@ -96,7 +96,8 @@
                 <span class="estado-badge" [class.estado-pendiente]="alerta.estado === 'PENDIENTE'"
                       [class.estado-espera]="alerta.estado === 'EN_ESPERA'"
                       [class.estado-atendida]="alerta.estado === 'ATENDIDA'"
-                      [class.estado-escalada]="alerta.estado === 'ESCALADA'">
+                      [class.estado-escalada]="alerta.estado === 'ESCALADA'"
+                      [class.estado-resuelta]="alerta.estado === 'RESUELTA'">
                   {{ etiquetaEstado(alerta.estado) }}
                 </span>
               </td>

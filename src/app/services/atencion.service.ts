@@ -30,9 +30,16 @@ export class AtencionService {
     return this.http.patch<unknown>(`${this.api}/${idAlerta}/respuesta`, {});
   }
 
-  escaladas(page = 0, size = 6): Observable<Page<Atencion>> {
-    const params = new HttpParams().set('page', page).set('size', size);
+  escaladas(page = 0, size = 6, estado?: string): Observable<Page<Atencion>> {
+    let params = new HttpParams().set('page', page).set('size', size);
+    if (estado) {
+      params = params.set('estado', estado);
+    }
     return this.http.get<Page<Atencion>>(`${this.api}/escaladas`, { params });
+  }
+
+  resolver(idAlerta: number, comentario: string): Observable<unknown> {
+    return this.http.patch<unknown>(`${this.api}/${idAlerta}/resolucion`, { comentario });
   }
 
   resumenEscaladas(): Observable<ResumenEscaladas> {
