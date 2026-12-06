@@ -16,3 +16,11 @@ export interface Bus {
   estado: EstadoBus;
   conductor?: ConductorResumen | null;
 }
+
+export interface BusRequest {
+  placa: string;
+  marca: string;
+  modelo: string;
+  numeroAsientos: number;
+  conductor: { idConductor: number } | null;
+}

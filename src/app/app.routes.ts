@@ -7,6 +7,7 @@ import { AlertasComponent } from './components/alertas/alertas.component';
 import { FlotaComponent } from './components/flota/flota.component';
 import { HistorialComponent } from './components/historial/historial.component';
 import { EscaladasComponent } from './components/escaladas/escaladas.component';
+import { BusesComponent } from './components/buses/buses.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -20,7 +21,8 @@ export const routes: Routes = [
       { path: 'alertas', component: AlertasComponent },
       { path: 'flota', component: FlotaComponent },
       { path: 'historial', component: HistorialComponent },
-      { path: 'escaladas', component: EscaladasComponent }
+      { path: 'escaladas', component: EscaladasComponent },
+      { path: 'buses', component: BusesComponent }
     ]
   },
   { path: '**', redirectTo: 'dashboard' }
