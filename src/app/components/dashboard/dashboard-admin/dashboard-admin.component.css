@@ -1,0 +1,59 @@
+.distribucion {
+  padding: 1.25rem;
+}
+
+.barra-fila + .barra-fila {
+  margin-top: 1.1rem;
+}
+
+.barra-texto {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #44506b;
+}
+
+.barra-texto strong {
+  color: var(--cds-azul);
+}
+
+.barra-texto small {
+  font-weight: 600;
+  color: #8a96ad;
+}
+
+.barra-pista {
+  height: 10px;
+  background: #edf1f7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  height: 100%;
+  min-width: 0;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.barra-pendiente { background: var(--cds-dorado); }
+.barra-espera { background: #0ea5e9; }
+.barra-atendida { background: var(--cds-azul-medio); }
+.barra-escalada { background: #c0392b; }
+
+.estado-badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.estado-pendiente { color: #8a6700; background: rgba(242, 183, 5, 0.22); }
+.estado-en_espera { color: #0b7bb5; background: rgba(14, 165, 233, 0.15); }
+.estado-atendida { color: var(--cds-azul-medio); background: rgba(27, 79, 156, 0.12); }
+.estado-escalada { color: #c0392b; background: rgba(192, 57, 43, 0.12); }
+.estado-resuelta { color: #1e7a46; background: rgba(46, 158, 91, 0.14); }
