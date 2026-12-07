@@ -1,0 +1,151 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="pagina-titulo">Conductores</h1>
+    <p class="text-muted mb-0">Registro del personal que opera los buses</p>
+  </div>
+  <button type="button" class="btn btn-primary px-4" (click)="abrirNuevo()">
+    <i class="bi bi-plus-lg me-1"></i> Nuevo conductor
+  </button>
+</div>
+
+@if (exito()) {
+  <div class="alert alert-success d-flex align-items-center py-2" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <span>{{ exito() }}</span>
+  </div>
+}
+
+@if (error()) {
+  <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
+    <i class="bi bi-exclamation-circle-fill me-2"></i>
+    <span>{{ error() }}</span>
+  </div>
+}
+
+<div class="barra">
+  <div class="input-group buscador">
+    <input type="text" class="form-control" name="texto" placeholder="Buscar por apellido o DNI..."
+           [(ngModel)]="texto" (keyup.enter)="buscar()" />
+    <button type="button" class="btn btn-primary" aria-label="Buscar" (click)="buscar()">
+      <i class="bi bi-search"></i>
+    </button>
+    @if (textoAplicado()) {
+      <button type="button" class="btn btn-outline-secondary" aria-label="Limpiar búsqueda" (click)="limpiar()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    }
+  </div>
+</div>
+
+<div class="tabla-card">
+  <div class="tabla-cabecera">
+    <h2 class="tabla-titulo"><i class="bi bi-person-vcard-fill"></i> Listado de conductores</h2>
+    <span class="contador">{{ datos()?.totalElements ?? 0 }} en total</span>
+  </div>
+
+  @if (cargando()) {
+    <div class="estado-vacio">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-3 mb-0">Cargando conductores...</p>
+    </div>
+  } @else if (!datos() || datos()!.content.length === 0) {
+    <div class="estado-vacio">
+      <i class="bi bi-person-x"></i>
+      <p class="mb-0">No se encontraron conductores.</p>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Conductor</th>
+            <th>Licencia</th>
+            <th>Teléfono</th>
+            <th>Bus asignado</th>
+            <th>Estado</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of datos()!.content; track c.idConductor) {
+            <tr [class.fila-inactiva]="!c.activo">
+              <td>
+                <strong>{{ c.nombres }} {{ c.apellidos }}</strong>
+                <div class="texto-menor">DNI {{ c.dni }}</div>
+              </td>
+              <td><span class="licencia">{{ c.licencia }}</span></td>
+              <td>
+                <a class="telefono" [href]="'tel:' + c.telefono">
+                  <i class="bi bi-telephone-fill"></i> {{ c.telefono }}
+                </a>
+              </td>
+              <td>
+                @if (busDe(c); as bus) {
+                  <span class="placa">{{ bus.placa }}</span>
+                } @else {
+                  <span class="text-muted">Sin bus</span>
+                }
+              </td>
+              <td>
+                <span class="estado-conductor" [class.activo]="c.activo" [class.inactivo]="!c.activo">
+                  {{ c.activo ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td class="text-end">
+                <div class="acciones">
+                  <button type="button" class="btn btn-outline-primary btn-sm" (click)="abrirEdicion(c)">
+                    <i class="bi bi-pencil-square me-1"></i> Editar
+                  </button>
+                  @if (c.activo) {
+                    <button type="button" class="btn btn-outline-danger btn-sm" [disabled]="busDe(c) !== null"
+                            [title]="busDe(c) ? 'Reasigna su bus antes de desactivarlo' : 'Desactivar conductor'"
+                            (click)="pedirCambio(c, false)">
+                      <i class="bi bi-person-dash me-1"></i> Desactivar
+                    </button>
+                  } @else {
+                    <button type="button" class="btn btn-outline-success btn-sm" (click)="pedirCambio(c, true)">
+                      <i class="bi bi-person-check me-1"></i> Activar
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tabla-pie">
+      <span class="texto-menor">Mostrando {{ desde }}–{{ hasta }} de {{ datos()!.totalElements }}</span>
+      @if (datos()!.totalPages > 1) {
+        <nav class="paginacion" aria-label="Paginación">
+          <button type="button" class="pag" [disabled]="pagina() === 0" (click)="irAPagina(pagina() - 1)">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          @for (n of paginas(); track n) {
+            <button type="button" class="pag" [class.activa]="n === pagina()" (click)="irAPagina(n)">
+              {{ n + 1 }}
+            </button>
+          }
+          <button type="button" class="pag" [disabled]="pagina() >= datos()!.totalPages - 1"
+                  (click)="irAPagina(pagina() + 1)">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </nav>
+      }
+    </div>
+  }
+</div>
+
+@if (formAbierto()) {
+  <app-conductor-form [conductor]="conductorEnEdicion()" (cerrar)="cerrarFormulario()" (guardado)="alGuardar($event)" />
+}
+
+<app-confirmacion
+  [visible]="cambioPendiente() !== null"
+  [titulo]="cambioPendiente()?.activar ? 'Activar conductor' : 'Desactivar conductor'"
+  [mensaje]="mensajeCambio()"
+  icono="bi-person-gear"
+  textoConfirmar="Sí, continuar"
+  (confirmar)="confirmarCambio()"
+  (cancelar)="cancelarCambio()" />

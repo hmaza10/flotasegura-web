@@ -51,7 +51,8 @@ export class LayoutComponent {
     { titulo: 'Flota', icono: 'bi-geo-alt-fill', ruta: '/flota', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] },
     { titulo: 'Historial', icono: 'bi-clock-history', ruta: '/historial', roles: ['ADMINISTRADOR', 'OPERADOR', 'SUPERVISOR'] },
     { titulo: 'Escaladas', icono: 'bi-arrow-up-circle-fill', ruta: '/escaladas', roles: ['SUPERVISOR'] },
-    { titulo: 'Buses', icono: 'bi-bus-front-fill', ruta: '/buses', roles: ['ADMINISTRADOR'] }
+    { titulo: 'Buses', icono: 'bi-bus-front-fill', ruta: '/buses', roles: ['ADMINISTRADOR'] },
+    { titulo: 'Conductores', icono: 'bi-person-vcard-fill', ruta: '/conductores', roles: ['ADMINISTRADOR'] }
   ];
 
   itemsVisibles = this.menu.filter((item) => this.sesionService.tieneRol(...item.roles));

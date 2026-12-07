@@ -7,3 +7,11 @@ export interface Conductor {
   telefono: string;
   activo: boolean;
 }
+
+export interface ConductorRequest {
+  nombres: string;
+  apellidos: string;
+  dni: string;
+  licencia: string;
+  telefono: string;
+}
