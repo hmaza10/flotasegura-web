@@ -1,0 +1,135 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filtro {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5b6780;
+  background: #fff;
+  border: 1px solid #dfe5ef;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+
+.filtro:hover {
+  border-color: var(--cds-azul-medio);
+  color: var(--cds-azul-medio);
+}
+
+.filtro.activo {
+  color: #fff;
+  background: var(--cds-azul-medio);
+  border-color: var(--cds-azul-medio);
+}
+
+.texto-menor {
+  font-size: 0.8rem;
+  color: #6b7691;
+}
+
+.usuario-celda {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.avatar {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cds-azul);
+  background: var(--cds-dorado);
+}
+
+.tu {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cds-azul-medio);
+  background: rgba(27, 79, 156, 0.12);
+  border-radius: 999px;
+}
+
+.rol-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.rol-administrador { color: #fff; background: var(--cds-azul); }
+.rol-operador { color: var(--cds-azul-medio); background: rgba(27, 79, 156, 0.12); }
+.rol-supervisor { color: #8a6700; background: rgba(242, 183, 5, 0.25); }
+
+.estado-usuario {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.estado-usuario.activo { color: #1e7a46; background: rgba(46, 158, 91, 0.14); }
+.estado-usuario.inactivo { color: #5b6780; background: #e9edf4; }
+
+.table tbody tr.fila-inactiva > td {
+  color: #8a96ad;
+}
+
+.acciones {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tabla-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid #edf1f7;
+}
+
+.paginacion {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pag {
+  min-width: 36px;
+  height: 36px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cds-azul);
+  background: #fff;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+}
+
+.pag:hover:not(:disabled) {
+  border-color: var(--cds-azul-medio);
+}
+
+.pag.activa {
+  color: #fff;
+  background: var(--cds-azul-medio);
+  border-color: var(--cds-azul-medio);
+}
+
+.pag:disabled {
+  opacity: 0.45;
+}

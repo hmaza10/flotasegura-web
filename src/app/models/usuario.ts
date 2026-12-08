@@ -15,3 +15,11 @@ export interface Usuario {
   rol: RolUsuario;
   activo: boolean;
 }
+
+export interface UsuarioRequest {
+  nombres: string;
+  apellidos: string;
+  email: string;
+  password?: string;
+  rol: { idRol: number };
+}
